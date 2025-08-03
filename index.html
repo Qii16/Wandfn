@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanda's Club</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-group">
+      <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="logo-img" />
+      <div class="logo-text"><a href="index.html">WANDA’S CLUB</a></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Our Star</a></li>
+        <li><a href="ingredient.html">Ingredients</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="hero">
+    <div class="hero-text">
+      <h3 class="typewriter-text" id="typewriter-text"></h3>
+      <h1>
+        <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="hero-logo" />
+        WANDA'S CLUB
+      </h1>
+      <a href="order.html" class="btn-order">ORDER NOW</a>
+    </div>
+    <img src="images/homepage.png" alt="Big Burger" class="burger-img" />
+    <h2 class="tagline">BIGGER IS BETTER</h2>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 - Wanda’s Club,<br>
+     <a href="https://maps.app.goo.gl/CjrCwAv9BiCjtWwh8">
+Jl. Terusan Jakarta, Antapani Wetan, Kec. Antapani, Kota Bandung, Jawa Barat 40291<br></a>
+<a href="https://www.instagram.com/wandas.club/?hl=en"> @wandas.club<br></a>
+<a href="https://wa.link/fsve0g"> 0859-0007-7447<br></a>
+<a href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=CllgCJZZztkJhLJTDlFsbRnfFqGlFxKJvRhMjDcCKKsXPSHnHQPSSspHGkkWtfHZKxmNXgGvJtL">  wandasclub.id@gmail.com</a>
+
+  </footer>
+
+  <!-- Navbar Scroll Hide Script -->
+  <script>
+    let lastScrollTop = 0;
+    let ticking = false;
+    const navbar = document.querySelector(".navbar");
+
+    function handleScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      navbar.style.transform = (scrollTop > lastScrollTop && scrollTop > 100)
+        ? "translateY(-100%)"
+        : "translateY(0)";
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        window.requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    });
+  </script>
+
+  <!-- Typewriter Effect Script -->
+  <script>
+    const text = "WELCOME TO";
+    const target = document.getElementById("typewriter-text");
+    let i = 0;
+
+    function typeWriter() {
+      if (i < text.length) {
+        target.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", typeWriter);
+  </script>
+
+</body>
+</html>

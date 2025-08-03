@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu | Wanda's Club</title>
+  <link rel="stylesheet" href="menu.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-group">
+      <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="logo-img" />
+      <div class="logo-text"><a href="index.html">WANDA’S CLUB</a></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="active" href="menu.html">Our Star</a></li>
+        <li><a href="ingredient.html">Ingredients</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Menu Section -->
+  <main class="menu-section">
+    <img src="images/star.png" alt="Star Shape" class="star-bg" />
+
+    <video class="menu-wrapper" autoplay loop muted playsinline>
+  <source src="images/0720 (1).mp4" type="video/mp4" />
+</video>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 - Wanda’s Club,<br>
+     <a href="https://maps.app.goo.gl/CjrCwAv9BiCjtWwh8"> Jl. Terusan Jakarta, Antapani Wetan, Kec. Antapani, Kota Bandung, Jawa Barat 40291<br></a>
+<a href="https://www.instagram.com/wandas.club/?hl=en"> @wandas.club<br></a>
+<a href="https://wa.link/fsve0g"> 0859-0007-7447<br></a>
+<a href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=CllgCJZZztkJhLJTDlFsbRnfFqGlFxKJvRhMjDcCKKsXPSHnHQPSSspHGkkWtfHZKxmNXgGvJtL">  wandasclub.id@gmail.com</a>
+
+  </footer>
+
+  <!-- Navbar Hide on Scroll -->
+  <script>
+    let lastScrollTop = 0;
+    let ticking = false;
+    const navbar = document.querySelector(".navbar");
+
+    function handleScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        navbar.style.transform = "translateY(-100%)";
+      } else {
+        navbar.style.transform = "translateY(0)";
+      }
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        window.requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    });
+  </script>
+
+  <!-- GSAP Reveal Animations -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal gambar
+    gsap.utils.toArray(".reveal-img").forEach((img) => {
+      gsap.fromTo(img,
+        {
+          opacity: 0,
+          scale: 0.85,
+          rotate: -9,
+          y: 40,
+        },
+        {
+          scrollTrigger: {
+            trigger: img,
+            start: "top 90%",
+            toggleActions: "play none none reverse",
+          },
+          opacity: 1,
+          scale: 1,
+          rotate: 0,
+          y: 0,
+          duration: 1.2,
+          ease: "power2.out"
+        }
+      );
+    });
+
+    // Reveal text typing (lebar tumbuh)
+    gsap.utils.toArray(".menu-text span").forEach((el) => {
+      gsap.fromTo(el,
+        { width: "0%" },
+        {
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+          width: "100%",
+          duration: 1.5,
+          ease: "power2.out"
+        }
+      );
+    });
+  </script>
+</body>
+</html>

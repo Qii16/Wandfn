@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Wanda's Club</title>
+  <link rel="stylesheet" href="about.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-group">
+      <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="logo-img" />
+      <div class="logo-text"><a href="index.html">WANDA’S CLUB</a></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="menu.html">Our Star</a></li>
+        <li><a href="ingredient.html">Ingredients</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- About Section -->
+  <main class="about-section">
+    <img src="images/star.png" alt="Star Shape" class="star-bg" />
+    <img src="images/burgir 4.png" alt="Burger About" class="burger-img" />
+  <img src="images/burgir 4.png" alt="Gambar 1" class="spin-right-1" />
+  <img src="images/burgir 4.png" alt="Gambar 2" class="spin-right-2" />
+
+    <div class="about-text">
+      <p>
+        Selamat datang di <strong>Wanda’s Club</strong> – tempat makan yang bikin nagih! Didirikan dari semangat untuk menyajikan makanan lezat dan penuh karakter, Wanda’s Club hadir sebagai destinasi favorit untuk pecinta western food, terutama chicken sandwich khas kami yang jadi andalan.
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 - Wanda’s Club,<br>
+     <a href="https://maps.app.goo.gl/CjrCwAv9BiCjtWwh8">Jl. Terusan Jakarta, Antapani Wetan, Kec. Antapani, Kota Bandung, Jawa Barat 40291<br></a>
+<a href="https://www.instagram.com/wandas.club/?hl=en"> @wandas.club<br></a>
+<a href="https://wa.link/fsve0g"> 0859-0007-7447<br></a>
+<a href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=CllgCJZZztkJhLJTDlFsbRnfFqGlFxKJvRhMjDcCKKsXPSHnHQPSSspHGkkWtfHZKxmNXgGvJtL">  wandasclub.id@gmail.com</a>
+
+  </footer>
+
+  <!-- Hide Navbar on Scroll -->
+  <script>
+    let lastScrollTop = 0;
+    let ticking = false;
+    const navbar = document.querySelector(".navbar");
+
+    function handleScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (scrollTop > lastScrollTop && scrollTop > 100) {
+        navbar.style.transform = "translateY(-100%)";
+      } else {
+        navbar.style.transform = "translateY(0)";
+      }
+
+      lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+      ticking = false;
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        window.requestAnimationFrame(handleScroll);
+        ticking = true;
+      }
+    });
+  </script>
+<!-- GSAP & ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Gambar utama muter ke kiri
+  const burger = document.querySelector(".burger-img");
+  gsap.set(burger, { rotateZ: 0, scale: 0.8, opacity: 0 });
+  gsap.to(burger, {
+    scale: 1,
+    opacity: 1,
+    rotateZ: 0,
+    duration: 1.2,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: burger,
+      start: "top 90%",
+    }
+  });
+  gsap.to(burger, {
+    rotateZ: -120,
+    ease: "none",
+    scrollTrigger: {
+      trigger: burger,
+      start: "top 80%",
+      end: "bottom top",
+      scrub: true
+    }
+  });
+
+  // Gambar 1 muter ke kanan
+  gsap.to(".spin-right-1", {
+    rotateZ: 90,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".spin-right-1",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: true
+    }
+  });
+
+  // Gambar 2 muter ke kanan
+  gsap.to(".spin-right-2", {
+    rotateZ: 120,
+    ease: "none",
+    scrollTrigger: {
+      trigger: ".spin-right-2",
+      start: "top bottom",
+      end: "bottom top",
+      scrub: true
+    }
+  });
+</script>
+
+</body>
+</html>

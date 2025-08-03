@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order | Wanda's Club</title>
+  <link rel="stylesheet" href="order.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-group">
+      <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="logo-img" />
+      <div class="logo-text"><a href="index.html">WANDA’S CLUB</a></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Our Star</a></li>
+        <li><a href="ingredient.html">Ingredients</a></li>
+        <li><a class="active" href="#">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Order Section -->
+  <main class="order-section">
+    <div class="order-left">
+      <h1 class="typing-text"></h1>
+      <div class="order-buttons">
+        <a href="https://gofood.co.id/bandung/restaurant/wanda-s-club-antapani-eb02b9b1-7c3d-48c5-86d0-9c607da5936a?ot=eyJtZXJjaGFudF9pZCI6IjU5YTc2ZTAzLTM3NTMtNDZiYS05NzNhLTEyZjliNDRhM2VjOCIsInVzZXJfaWQiOiIwIiwiZXhwaXJ5X3RpbWVfZXBvY2giOjE3MzUwMTM3NDcsImRlbGl2ZXJ5X3ByaWNlIjoxMDAwLCJwYXJraW5nX2ZlZSI6MCwiZXRhX2J1ZmZlcl9taW5zIjo3LCJjdXN0b21lcl9sb2NhdGlvbiI6Ii02LjE4MjMxMywxMDYuODM2NDY0NiJ9.5UJfDeYGjC6BjxwF7KkuryiIgsc8gzKZM4X+rvCz48U%3D" class="btn gofood"><img src="images/gofood.png" alt="GoFood" /></a>
+        <a href="https://r.grab.com/g/6-20250723_174045_52516CFFDCA042D09F2ADE9DA87E2153_MEXMPS-6-C6U2BF6YL7D3T6" class="btn grabfood"><img src="images/grabfood.png" alt="GrabFood" /></a>
+
+      </div>
+    </div>
+    <div class="order-right">
+      <img src="images/star.png" alt="Star Shape" class="star-bg" />
+      <div class="burst-bg"></div>
+      <div class="burger-grid">
+        <img src="images/burberpop1.png" alt="Burger" />
+        <img src="images/burberpop2.png" alt="Burger" />
+        <img src="images/burberpop3.png" alt="Burger" />
+        <img src="images/burberpop4.png" alt="Burger" />
+        <img src="images/burberpop5.png" alt="Burger" />
+        <img src="images/burberpop6.png" alt="Burger" />
+        <img src="images/burberpop7.png" alt="Burger" />
+        <img src="images/burberpop8.png" alt="Burger" />
+        <img src="images/burberpop9.png" alt="Burger" />
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 - Wanda’s Club,<br>
+     <a href="https://maps.app.goo.gl/CjrCwAv9BiCjtWwh8">Jl. Terusan Jakarta, Antapani Wetan, Kec. Antapani, Kota Bandung, Jawa Barat 40291<br></a>
+<a href="https://www.instagram.com/wandas.club/?hl=en"> @wandas.club<br></a>
+<a href="https://wa.link/fsve0g"> 0859-0007-7447<br></a>
+<a href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=CllgCJZZztkJhLJTDlFsbRnfFqGlFxKJvRhMjDcCKKsXPSHnHQPSSspHGkkWtfHZKxmNXgGvJtL">  wandasclub.id@gmail.com</a>
+
+  </footer>
+<script>
+  let lastScroll = 0;
+  const navbar = document.querySelector('.navbar');
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll && currentScroll > 60) {
+      // Scroll down → hide
+      navbar.style.transform = 'translateY(-100%)';
+    } else {
+      // Scroll up → show
+      navbar.style.transform = 'translateY(0)';
+    }
+
+    lastScroll = currentScroll;
+  });
+</script>
+
+  <!-- Typewriter Effect -->
+  <script>
+    const text = "Order\nHere!";
+    const target = document.querySelector(".typing-text");
+    let index = 0;
+
+    function typeWriter() {
+      if (index < text.length) {
+        target.innerHTML += text[index] === "\n" ? "<br>" : text[index];
+        index++;
+        setTimeout(typeWriter, 80);
+      }
+    }
+
+    window.addEventListener("load", typeWriter);
+  </script>
+
+</body>
+</html>

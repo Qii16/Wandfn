@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingredients | Wanda's Club</title>
+  <link rel="stylesheet" href="ingredient.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-group">
+      <img src="images/LOGO-removebg-preview.png" alt="Wanda's Logo" class="logo-img" />
+      <div class="logo-text"><a href="index.html">WANDA’S CLUB</a></div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Our Star</a></li>
+        <li><a class="active" href="ingredient.html">Ingredients</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Ingredients Section -->
+  <main class="ingredients-section">
+    <div class="left-content">
+      <div class="typing-text"></div>
+      <div class="description-box reveal-desc">
+        <p>
+         Wanda’s Club selalu menggunakan bahan bahan yang fresh dan yang terbaik demi kenikmatan dan pengalaman anda memakan Philly Chicken Sandwich!
+
+        </p>
+      </div>
+    </div>
+    <div class="right-content">
+      <img src="images/star.png" alt="Star Background" class="star-bg" />
+      <div class="burst-shape reveal-burst"></div>
+      <img src="images/burgir1.png" alt="Ingredients Stack" class="ingredients-img reveal-img" />
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    © 2025 - Wanda’s Club,<br>
+     <a href="https://maps.app.goo.gl/CjrCwAv9BiCjtWwh8">Jl. Terusan Jakarta, Antapani Wetan, Kec. Antapani, Kota Bandung, Jawa Barat 40291<br></a>
+<a href="https://www.instagram.com/wandas.club/?hl=en"> @wandas.club<br></a>
+<a href="https://wa.link/fsve0g"> 0859-0007-7447<br></a>
+<a href="https://mail.google.com/mail/u/0/?ogbl#inbox?compose=CllgCJZZztkJhLJTDlFsbRnfFqGlFxKJvRhMjDcCKKsXPSHnHQPSSspHGkkWtfHZKxmNXgGvJtL">  wandasclub.id@gmail.com</a>
+
+  </footer>
+  <script>
+  let lastScrollTop = 0;
+  const navbar = document.querySelector(".navbar");
+
+  window.addEventListener("scroll", function () {
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+    if (scrollTop > lastScrollTop && scrollTop > 80) {
+      // Scroll down → hide navbar
+      navbar.style.transform = "translateY(-100%)";
+    } else {
+      // Scroll up → show navbar
+      navbar.style.transform = "translateY(0)";
+    }
+
+    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+  });
+</script>
+
+
+  <!-- Typing Effect -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+    const text = "THE BEST\nINGREDIENTS!";
+    const el = document.querySelector(".typing-text");
+    let i = 0;
+
+    function typeEffect() {
+      if (i < text.length) {
+        el.innerHTML += text[i] === "\n" ? "<br>" : text[i];
+        i++;
+        setTimeout(typeEffect, 70);
+      }
+    }
+
+    ScrollTrigger.create({
+      trigger: ".typing-text",
+      start: "top 80%",
+      once: true,
+      onEnter: typeEffect
+    });
+  </script>
+
+  <!-- Reveal & Hover Effects -->
+  <script>
+    gsap.from(".reveal-desc", {
+      scrollTrigger: {
+        trigger: ".reveal-desc",
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      scale: 0.9,
+      duration: 1.2,
+      ease: "back.out(1.7)"
+    });
+
+    gsap.from(".reveal-burst", {
+      scrollTrigger: {
+        trigger: ".reveal-burst",
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      scale: 0,
+      duration: 1.2,
+      ease: "elastic.out(1, 0.6)"
+    });
+
+    gsap.from(".reveal-img", {
+      scrollTrigger: {
+        trigger: ".reveal-img",
+        start: "top 90%",
+        toggleActions: "play none none reverse"
+      },
+      opacity: 0,
+      y: 60,
+      scale: 0.85,
+      duration: 1.3,
+      ease: "power2.out"
+    });
+
+    document.querySelector(".ingredients-img").addEventListener("mouseenter", () => {
+      gsap.to(".ingredients-img", { scale: 1.05, duration: 0.3 });
+    });
+
+    document.querySelector(".ingredients-img").addEventListener("mouseleave", () => {
+      gsap.to(".ingredients-img", { scale: 1, duration: 0.3 });
+    });
+  </script>
+
+</body>
+</html>
